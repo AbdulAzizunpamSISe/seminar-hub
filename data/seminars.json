@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SEM-01",
+    "judul": "Modern Frontend Architecture & Web Performance",
+    "tipe": "Seminar Hybrid",
+    "tanggal": "2026-12-20",
+    "waktu": "09:00 - 12:00 WIB",
+    "narasumber": "Raka Pratama, S.Kom., M.T. (Lead Frontend Engineer)",
+    "lokasi": "Auditorium Kampus & Zoom Webinar",
+    "kuotaTersisa": 18,
+    "status": "Tersedia",
+    "gambar": "images/seminar-frontend.jpg"
+  },
+  {
+    "id": "WEB-02",
+    "judul": "Praktik Keamanan Aplikasi Web & Validasi Input",
+    "tipe": "Webinar Interaktif",
+    "tanggal": "2026-12-24",
+    "waktu": "13:30 - 15:30 WIB",
+    "narasumber": "Nadia Kusuma (Application Security Specialist)",
+    "lokasi": "Live Webinar (Link dikirim via email)",
+    "kuotaTersisa": 7,
+    "status": "Hampir Penuh",
+    "gambar": "images/seminar-security.jpg"
+  },
+  {
+    "id": "SEM-03",
+    "judul": "UI/UX Design System untuk Aplikasi Skala Besar",
+    "tipe": "Seminar Tatap Muka",
+    "tanggal": "2027-01-08",
+    "waktu": "10:00 - 13:00 WIB",
+    "narasumber": "Dimas Ardiansyah (Senior Product Designer)",
+    "lokasi": "Ruang Seminar Lt. 2 Gedung Utama",
+    "kuotaTersisa": 0,
+    "status": "Penuh",
+    "gambar": "images/seminar-uiux.jpg"
+  }
+]

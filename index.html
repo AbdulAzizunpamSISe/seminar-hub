@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeminarHub | Pendaftaran Seminar & Webinar</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">TEMA 01 • ABSEN 01</span>
+        <h1>Seminar<span>Hub</span></h1>
+        <p class="subtitle">Sistem Informasi Pendaftaran Seminar &amp; Webinar Terpadu</p>
+      </div>
+      <button type="button" id="btnToggleNav" class="nav-toggle" aria-label="Buka Menu">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Navigasi Utama">
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#jadwal-ajax">Jadwal &amp; Narasumber</a></li>
+          <li><a href="#pendaftaran">Form Daftar</a></li>
+          <li><a href="#peserta">Data Peserta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Halaman Utama & Informasi -->
+    <section id="beranda" class="hero card">
+      <div class="hero-content">
+        <h2>Tingkatkan Kompetensi Digital Melalui Seminar &amp; Webinar Berkualitas</h2>
+        <p>
+          Temukan jadwal seminar dan webinar terbaru, kenali narasumber berpengalaman,
+          cek lokasi maupun tautan sesi daring, dan daftarkan diri Anda secara langsung.
+        </p>
+        <div class="hero-actions">
+          <a href="#pendaftaran" class="btn btn-primary">Daftar Sekarang</a>
+          <button type="button" id="btnHighlightInfo" class="btn btn-secondary">
+            Info Panduan Peserta
+          </button>
+        </div>
+        <div id="infoBox" class="info-callout" style="display: none;">
+          <strong>Panduan Singkat:</strong> Pastikan email aktif dan nomor HP (10–14 digit)
+          diisi dengan benar. Data pendaftaran tersimpan otomatis di browser (<code>localStorage</code>)
+          untuk simulasi UAS.
+        </div>
+      </div>
+      <article class="hero-summary">
+        <h3>Ringkasan Program</h3>
+        <ul>
+          <li><strong>Topik:</strong> Web Engineering, UI/UX, &amp; Keamanan Web</li>
+          <li><strong>Format:</strong> Tatap Muka, Hybrid, &amp; Webinar</li>
+          <li><strong>E-Sertifikat:</strong> Tersedia bagi peserta terdaftar</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Pengambilan Data Menggunakan AJAX -->
+    <section id="jadwal-ajax" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Jadwal Seminar, Narasumber &amp; Lokasi</h2>
+          <p>Dimuat dinamis via jQuery AJAX (<code>data/seminars.json</code>) tanpa memuat ulang halaman.</p>
+        </div>
+        <div class="filter-controls">
+          <label for="filterStatus" class="sr-only">Filter Status</label>
+          <select id="filterStatus">
+            <option value="ALL">Semua Jadwal</option>
+            <option value="Tersedia">Tersedia</option>
+            <option value="Hampir Penuh">Hampir Penuh</option>
+            <option value="Penuh">Penuh</option>
+          </select>
+          <button type="button" id="btnReloadAjax" class="btn btn-outline">Muat Ulang Data</button>
+        </div>
+      </div>
+
+      <div id="ajaxStatus" class="status-banner" role="status"></div>
+      <div id="seminarList" class="grid-cards"></div>
+    </section>
+
+    <!-- Formulir Pendaftaran -->
+    <section id="pendaftaran" class="section-block card">
+      <h2>Formulir Pendaftaran Peserta</h2>
+      <p class="section-desc">Kolom bertanda <span class="required">*</span> wajib diisi.</p>
+
+      <div id="formFeedback" class="feedback-box" style="display: none;"></div>
+
+      <form id="registrationForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Nama Lengkap <span class="required">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Contoh: Abdul Aziz" />
+            <small class="error-text" id="errName"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Alamat Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com" />
+            <small class="error-text" id="errEmail"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Nomor Telepon / WhatsApp <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="081234567890" />
+            <small class="error-text" id="errPhone"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="seminarSelect">Pilihan Seminar / Webinar <span class="required">*</span></label>
+            <select id="seminarSelect" name="seminarSelect">
+              <option value="">-- Pilih Agenda --</option>
+            </select>
+            <small class="error-text" id="errSeminar"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="attendanceMode">Mode Kehadiran <span class="required">*</span></label>
+            <select id="attendanceMode" name="attendanceMode">
+              <option value="">-- Pilih Mode --</option>
+              <option value="Hadir di Lokasi">Hadir di Lokasi</option>
+              <option value="Online (Webinar)">Online (Webinar)</option>
+            </select>
+            <small class="error-text" id="errMode"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Catatan / Pertanyaan untuk Narasumber</label>
+            <input type="text" id="notes" name="notes" placeholder="Opsional" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btnSubmit" class="btn btn-primary">Kirim Pendaftaran</button>
+          <button type="reset" id="btnReset" class="btn btn-secondary">Reset Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Daftar & Pengelolaan Data -->
+    <section id="peserta" class="section-block card">
+      <div class="section-header">
+        <div>
+          <h2>Daftar Peserta Terdaftar</h2>
+          <p>Total peserta aktif: <strong id="participantCount">0</strong> orang</p>
+        </div>
+        <div class="filter-controls">
+          <input type="search" id="searchParticipant" placeholder="Cari nama atau email..." />
+          <button type="button" id="btnClearAll" class="btn btn-danger-outline">Hapus Semua</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="participantTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Email</th>
+              <th>No. Telepon</th>
+              <th>Seminar / Webinar</th>
+              <th>Mode</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="participantBody"></tbody>
+        </table>
+      </div>
+      <div id="dynamicNotesContainer" class="dynamic-notes"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>SeminarHub</strong> — UAS Pemrograman Web 1 (Tema 1: Sistem Informasi Pendaftaran Seminar dan Webinar)</p>
+      <p>Dikembangkan oleh <strong>Abdul Aziz</strong> (NIM: <code>241091700067</code> • Absensi: <code>01</code>)</p>
+    </div>
+  </footer>
+</body>
+</html>
