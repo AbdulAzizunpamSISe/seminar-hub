@@ -35,6 +35,5 @@ Website ini membantu calon peserta melihat jadwal seminar dan webinar, informasi
 3. Buka tautan lokal di browser pada tampilan desktop maupun mode responsif smartphone.
 
 ## Dokumentasi & Tautan
-- **Link Live Demo (GitHub Pages):** *(isi tautan setelah di-publish)*
-- **Link Video Tutorial:** *(isi tautan Google Drive / YouTube Unlisted dengan akses publik)*
-- **Screenshot:** *(tambahkan gambar tampilan desktop & mobile)*
+- **Link Live Demo : https://abdulazizunpamsise.github.io/seminar-hub/
+- **Link Video Tutorial:https://drive.google.com/file/d/1ZyFaYvCTR_bhGFt7MnqeDKheTjELJSg5/view?usp=drive_link
